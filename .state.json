@@ -1,0 +1,20 @@
+{
+  "last_addr": "192.168.2.8:37349",
+  "last_values": {
+    "mirror": {
+      "orientation": "portrait",
+      "audio": "PC only",
+      "phone_screen": "off (keep mirroring)",
+      "sleep": "2 h",
+      "keyboard": "physical (works in games)",
+      "zoom": "on",
+      "maxsize": "1600",
+      "bitrate": "8M",
+      "fps": "120"
+    }
+  },
+  "screen_size": [
+    1080,
+    2410
+  ]
+}

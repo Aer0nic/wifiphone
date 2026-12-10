@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Launcher: `phone` opens the GUI, `phone <subcommand>` uses the CLI. See `phone --help`.
+# The GUI needs tkinter; if the default python3's Tk is broken (e.g. after a Homebrew
+# upgrade leaves python-tk behind), fall back to the system Python.
+DIR="$(dirname "$(readlink -f "$0")")"
+PY=python3
+case "${1:-gui}" in
+  gui)
+    if ! "$PY" -c 'import tkinter' 2>/dev/null; then
+      if /usr/bin/python3 -c 'import tkinter' 2>/dev/null; then
+        PY=/usr/bin/python3
+      else
+        echo "tkinter is broken for $(command -v python3). Fix with: brew upgrade python-tk@3.15  (or: sudo apt install python3-tk)" >&2
+        exit 1
+      fi
+    fi ;;
+esac
+exec "$PY" "$DIR/phonectl.py" "$@"
